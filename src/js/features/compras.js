@@ -357,7 +357,7 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
     const precoProdutoInput = document.querySelectorAll(".preco-produto-input");
 
     precoProdutoInput.forEach((p) =>{
-        console.log(p.value);
+        console.log(`Nome: ${p.nomeProduto} | Idade: ${p.value}`);
     });
 });
 
