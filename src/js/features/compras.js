@@ -58,6 +58,8 @@ const listaPrecoProdutos = document.getElementById("lista-precos-produtos");
 
 const modeloPrecoProduto = document.getElementById("modelo-preco-produto");
 
+const formRegistroPrecos = document.getElementById("form-registro-precos");
+
 let compras = carregarCompras();
 
 let editingCompraId = null;
@@ -347,6 +349,16 @@ listaMercadosRegistroPreco.addEventListener('click', (e) =>{
 
 listaPrecoProdutos.addEventListener('click', (e) =>{
 
+});
+
+formRegistroPrecos.addEventListener('submit', (e) =>{
+    e.preventDefault();
+
+    const precoProdutoInput = document.querySelectorAll(".preco-produto-input");
+
+    precoProdutoInput.forEach((p) =>{
+        console.log(p.dataset.id);
+    });
 });
 
 function adicionarCompra(){
