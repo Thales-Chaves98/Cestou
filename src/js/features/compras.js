@@ -647,6 +647,8 @@ function renderizarProdutosRegistroPrecos(){
         quantidadeProdutoNome.textContent = p.quantidadeProduto;
         inputPrecoProdutoNome.value = "";
 
+        inputPrecoProdutoNome.dataset.id = p.idProduto;
+
         listaPrecoProdutos.append(copiaTemplateModeloPrecoProduto);
     });
 }
