@@ -636,15 +636,16 @@ function renderizarProdutosRegistroPrecos(){
     const produtos = compra.produtos;
 
     produtos.forEach((p) =>{
-        const copia = modeloPrecoProduto.content.cloneNode(true);
-        const precoProdutoNome = copia.querySelector(".preco-produto-nome");
-        const quantidadeProdutoNome = copia.querySelector(".preco-produto-quantidade");
-        const inputPrecoProdutoNome = copia.querySelector(".preco-produto-input");
+        const copiaTemplateModeloPrecoProduto = modeloPrecoProduto.content.cloneNode(true);
+        const precoProdutoNome = copiaTemplateModeloPrecoProduto.querySelector(".preco-produto-nome");
+        const quantidadeProdutoNome = copiaTemplateModeloPrecoProduto.querySelector(".preco-produto-quantidade");
+        const inputPrecoProdutoNome = copiaTemplateModeloPrecoProduto.querySelector(".preco-produto-input");
 
         precoProdutoNome.textContent = p.nomeProduto;
         quantidadeProdutoNome.textContent = p.quantidadeProduto;
         inputPrecoProdutoNome.value = 0;
 
+        listaPrecoProdutos.append(copiaTemplateModeloPrecoProduto);
     });
 }
 
