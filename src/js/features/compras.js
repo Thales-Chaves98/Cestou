@@ -56,6 +56,8 @@ const listaMercadosRegistroPreco = document.getElementById("mercados-registro-pr
 
 const listaPrecoProdutos = document.getElementById("lista-precos-produtos");
 
+const modeloPrecoProduto = document.getElementById("modelo-preco-produto");
+
 let compras = carregarCompras();
 
 let editingCompraId = null;
@@ -339,6 +341,8 @@ listaMercadosRegistroPreco.addEventListener('click', (e) =>{
     if(!mercado) return;
 
     nomeMercadoRegistroPrecos.textContent = mercado.nome;
+
+    renderizarProdutosRegistroPrecos();
 });
 
 listaPrecoProdutos.addEventListener('click', (e) =>{
@@ -632,7 +636,15 @@ function renderizarProdutosRegistroPrecos(){
     const produtos = compra.produtos;
 
     produtos.forEach((p) =>{
-        consoloe.log(p.nome);
+        const copia = modeloPrecoProduto.content.cloneNode(true);
+        const precoProdutoNome = copia.querySelector(".preco-produto-nome");
+        const quantidadeProdutoNome = copia.querySelector(".preco-produto-quantidade");
+        const inputPrecoProdutoNome = copia.querySelector(".preco-produto-input");
+
+        precoProdutoNome.textContent = p.nomeProduto;
+        quantidadeProdutoNome.textContent = p.quantidadeProduto;
+        inputPrecoProdutoNome.value = 0;
+
     });
 }
 
