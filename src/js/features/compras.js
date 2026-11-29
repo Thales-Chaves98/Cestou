@@ -357,7 +357,15 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
     const precoProdutoInput = document.querySelectorAll(".preco-produto-input");
 
     precoProdutoInput.forEach((p) =>{
-        console.log(`Nome: ${p.nomeProduto} | Idade: ${p.value}`);
+       const precoDigitado = p.value.trim().replace("," , ".");
+
+       if (precoDigitado === "") {
+            console.log("Preço pendente");
+            return;
+        }
+
+        const valorDigitado = Number(precoDigitado);
+        console.log(valorDigitado);
     });
 });
 
