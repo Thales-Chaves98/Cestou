@@ -373,7 +373,7 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
         const cotacao = {
             idProdutoCotacao : p.dataset.id,
             idMercadoCotacao : mercadoAtualId,
-            valor: p.valorDigitado
+            valor: valorDigitado
         }
 
     });
