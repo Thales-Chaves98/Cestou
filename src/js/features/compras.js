@@ -366,7 +366,7 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
 
         const valorDigitado = Number(precoDigitado);
         
-        if(!Number.isFinite(valorDigitado) && valorDigitado < 0) return;
+        if(!Number.isFinite(valorDigitado) || valorDigitado < 0) return;
 
     });
 });
