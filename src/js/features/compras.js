@@ -368,6 +368,14 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
         
         if(!Number.isFinite(valorDigitado) || valorDigitado <= 0) return;
 
+        if (mercadoAtualId === null) return;
+
+        const cotacao = {
+            idProdutoCotacao : p.dataset.id,
+            idMercadoCotacao : mercadoAtualId,
+            valor: p.valorDigitado
+        }
+
     });
 });
 
