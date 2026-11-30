@@ -354,6 +354,8 @@ listaPrecoProdutos.addEventListener('click', (e) =>{
 formRegistroPrecos.addEventListener('submit', (e) =>{
     e.preventDefault();
 
+    if (mercadoAtualId === null) return;
+
     const precoProdutoInput = document.querySelectorAll(".preco-produto-input");
 
     precoProdutoInput.forEach((p) =>{
@@ -368,11 +370,9 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
         
         if(!Number.isFinite(valorDigitado) || valorDigitado <= 0) return;
 
-        if (mercadoAtualId === null) return;
-
         const cotacao = {
-            idProdutoCotacao : p.dataset.id,
-            idMercadoCotacao : mercadoAtualId,
+            idProduto : p.dataset.id,
+            idMercado : mercadoAtualId,
             valor: valorDigitado
         }
 
