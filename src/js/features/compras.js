@@ -682,6 +682,12 @@ function renderizarProdutosRegistroPrecos(){
     listaPrecoProdutos.textContent = "";
 
     produtos.forEach((p) =>{
+
+        compra.cotacoes ??= [];
+
+        const cotacao = compra.cotacoes?.find((cota) => cota.idProduto === p.idProduto && cota.idMercado === mercadoAtualId);
+
+
         const copiaTemplateModeloPrecoProduto = modeloPrecoProduto.content.cloneNode(true);
         const precoProdutoNome = copiaTemplateModeloPrecoProduto.querySelector(".preco-produto-nome");
         const quantidadeProdutoNome = copiaTemplateModeloPrecoProduto.querySelector(".preco-produto-quantidade");
@@ -689,7 +695,7 @@ function renderizarProdutosRegistroPrecos(){
 
         precoProdutoNome.textContent = p.nomeProduto;
         quantidadeProdutoNome.textContent = p.quantidadeProduto;
-        inputPrecoProdutoNome.value = "";
+        inputPrecoProdutoNome.value = cotacao?.valor ?? "";
 
         inputPrecoProdutoNome.dataset.id = p.idProduto;
 
