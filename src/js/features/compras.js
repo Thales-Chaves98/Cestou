@@ -680,10 +680,10 @@ function renderizarProdutosRegistroPrecos(){
     const produtos = compra.produtos;
 
     listaPrecoProdutos.textContent = "";
+    
+    compra.cotacoes ??= [];
 
     produtos.forEach((p) =>{
-
-        compra.cotacoes ??= [];
 
         const cotacao = compra.cotacoes?.find((cota) => cota.idProduto === p.idProduto && cota.idMercado === mercadoAtualId);
 
