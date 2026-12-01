@@ -374,8 +374,7 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
         
         if(!Number.isFinite(valorDigitado) || valorDigitado <= 0) return;
 
-        const cotacaoExistente = compras.cotacoes.find((cota) => cota.idProduto === p.dataset.id && cota.idMercado === mercadoAtualId);
-
+        const cotacaoExistente = compra.cotacoes.find((cota) => cota.idProduto === p.dataset.id && cota.idMercado === mercadoAtualId);
 
         const cotacao = {
             idProduto : p.dataset.id,
@@ -383,6 +382,11 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
             valor: valorDigitado
         }
 
+        if(!cotacaoExistente){
+            compra.cotacoes.push(cotacao);
+        } else {
+            cotacaoExistente.valor = valorDigitado;
+        }
     });
 });
 
