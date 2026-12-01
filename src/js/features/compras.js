@@ -358,6 +358,10 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
 
     const precoProdutoInput = document.querySelectorAll(".preco-produto-input");
 
+    const compra = compras.find((c) => c.id === compraAtualId);
+    if(!compra) return;
+    compra.cotacoes ??= [];
+
     precoProdutoInput.forEach((p) =>{
        const precoDigitado = p.value.trim().replace("," , ".");
 
@@ -389,7 +393,8 @@ function adicionarCompra(){
         status: "rascunho",
         criadaEm: new Date().toISOString(),
         mercadosIds: [],
-        produtos: []
+        produtos: [],
+        cotacoes: []
     }
 
     if(nome !== ""){
