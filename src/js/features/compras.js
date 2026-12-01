@@ -374,6 +374,9 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
         
         if(!Number.isFinite(valorDigitado) || valorDigitado <= 0) return;
 
+        const cotacaoExistente = compras.cotacoes.find((cota) => cota.idProduto === p.dataset.id && cota.idMercado === mercadoAtualId);
+
+
         const cotacao = {
             idProduto : p.dataset.id,
             idMercado : mercadoAtualId,
