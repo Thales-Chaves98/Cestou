@@ -387,6 +387,8 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
         } else {
             cotacaoExistente.valor = valorDigitado;
         }
+
+        salvarCompras(compras);
     });
 });
 
