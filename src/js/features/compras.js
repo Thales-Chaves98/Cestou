@@ -367,7 +367,7 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
 
        if (precoDigitado === "") {
            
-            const cotacaoCorrespondente = compra.cotacoes.filter((cota) => cota.idProduto === p.dataset.id && cota.idMercado === mercadoAtualId);
+            const cotacaoCorrespondente = compra.cotacoes.filter((cota) => cota.idProduto !== p.dataset.id || cota.idMercado !== mercadoAtualId);
 
             compra.cotacoes = cotacaoCorrespondente;
 
