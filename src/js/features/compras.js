@@ -366,8 +366,8 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
        const precoDigitado = p.value.trim().replace("," , ".");
 
        if (precoDigitado === "") {
-            console.log("Preço pendente");
-            return;
+           
+            const cotacaoCorrespondente = compra.cotacoes.find((cota) => cota.idProduto === p.dataset.id && cota.idMercado === mercadoAtualId);
         }
 
         const valorDigitado = Number(precoDigitado);
