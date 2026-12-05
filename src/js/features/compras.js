@@ -312,6 +312,8 @@ registrarPrecosBtn.addEventListener('click', () =>{
     if(!compra) return;
 
     nomeCompraRegistroPrecos.textContent = compra.nome;
+    listaPrecoProdutos.textContent = "";
+    mercadoAtualId = null;
 
     window.location.hash = "registrar-precos";
 
