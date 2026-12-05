@@ -315,6 +315,13 @@ registrarPrecosBtn.addEventListener('click', () =>{
     nomeMercadoRegistroPrecos.textContent = "Nenhum mercado selecionado";
     nomeCompraRegistroPrecos.textContent = compra.nome;
     listaPrecoProdutos.textContent = "";
+    contadorPrecosRegistro.textContent = "0 de 0 PREÇOS";
+    barraProgresso.value = 0;
+
+    mensagemRegistroPrecos.textContent = "";
+    mensagemRegistroPrecos.classList.remove("feedback-sucesso");
+    mensagemRegistroPrecos.classList.remove("feedback-error");
+
     mercadoAtualId = null;
 
     window.location.hash = "registrar-precos";
