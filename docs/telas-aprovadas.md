@@ -23,7 +23,8 @@ A versão de referência foi avaliada e aprovada no protótipo completo. Este ar
 
 ### 4. Registrar preços
 - Preços **um mercado por vez**, alternando entre os mercados selecionados.
-- Linhas compactas com nome do item, quantidade e campo de preço em R$; filtro de pendentes, sem pesquisa por nome.
+- Exibir sempre a lista completa de produtos da compra, sem pesquisa ou filtro de pendentes; cada item tem nome, quantidade e campo de preço em R$.
+- Exibir estado vazio ilustrado quando não houver produtos para listar e uma confirmação visual após salvar os preços.
 - Preços válidos salvos no navegador e relacionados por ID à compra, item e mercado.
 
 ### 5. Comparar preços
