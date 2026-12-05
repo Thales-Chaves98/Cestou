@@ -298,6 +298,7 @@ confirmarExclusaoProduto.addEventListener('click', (e) =>{
     if(!compra) return;
 
     compra.produtos = (compra.produtos ?? []).filter((p) => p.idProduto !== deletingProdutoId);
+    compra.cotacoes = (compra.cotacoes ?? []).filter((cota) => cota.idProduto !== deletingProdutoId);
 
     salvarCompras(compras);
     renderizarProdutosCompra();
