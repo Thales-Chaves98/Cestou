@@ -1,4 +1,4 @@
-import {salvarMercados, carregarMercados} from '../services/storage.js';
+import {salvarMercados, carregarMercados, carregarCompras, salvarCompras} from '../services/storage.js';
 
 const nomeMercado = document.getElementById('mercado-nome');
 const formMercado = document.getElementById('form-mercado');
@@ -105,6 +105,8 @@ confirmarExclusaoMercado.addEventListener('click', (e) => {
 
     deletingMercadoId = null;
     excluirMercadoDialog.close();
+
+    let compras = carregarCompras();
 });
 
 function adicionarMercado() {
