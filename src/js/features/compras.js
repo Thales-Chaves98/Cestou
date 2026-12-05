@@ -54,6 +54,8 @@ const nomeCompraRegistroPrecos = document.getElementById("nome-compra-registro-p
 
 const listaMercadosRegistroPreco = document.getElementById("mercados-registro-precos");
 const nomeMercadoRegistroPrecos = document.getElementById("nome-mercado-registro-precos");
+const contadorPrecosRegistro = document.getElementById("contador-precos-registro");
+const barraProgresso = document.getElementById("progresso-precos-registro");
 
 const listaPrecoProdutos = document.getElementById("lista-precos-produtos");
 
@@ -734,13 +736,10 @@ function renderizarProdutosRegistroPrecos(){
 
     const totalCotacoesMercadoAtual = cotacoesMercadoAtual.length;
 
-    const contadorPrecosRegistro = document.getElementById("contador-precos-registro");
 
     contadorPrecosRegistro.textContent = `${totalCotacoesMercadoAtual} de ${totalProdutos} PREÇO${totalProdutos === 1 ? "" : "S"}`;
 
     const percentual = totalProdutos > 0 ? (totalCotacoesMercadoAtual / totalProdutos) * 100 : 0;
-
-    const barraProgresso = document.getElementById("progresso-precos-registro");
 
     barraProgresso.value = percentual;
 
