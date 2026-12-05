@@ -47,8 +47,6 @@
 .price-progress::-webkit-progress-value { background: var(--primary); border-radius: 100px; }
 .price-progress::-moz-progress-bar { background: var(--primary); border-radius: 100px; }
 .price-register-tools { margin-top: 0; margin-bottom: 15px; align-items: flex-end; }
-.price-register-tools .search-field { gap: 5px; }
-.price-register-tools .search-field > span { font-size: .75rem; }
 .price-register-tools .compact-check { min-height: 42px; }
 #lista-precos-produtos:empty { display: none; }
 .price-register-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
@@ -68,7 +66,6 @@
   .prices-context { padding: 17px; }
   .assembly-price-next .button, .price-register-actions .button { width: 100%; }
   .price-register-tools { align-items: flex-start; flex-direction: column; }
-  .price-register-tools .search-field { width: 100%; }
 }
 @media (max-width: 370px) {
   .price-line { flex-wrap: wrap; }
