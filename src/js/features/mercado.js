@@ -113,6 +113,7 @@ confirmarExclusaoMercado.addEventListener('click', (e) => {
         compra.cotacoes = compra.cotacoes.filter((cota) => cota.idMercado !== deletingMercadoId);
     });
 
+    salvarCompras(compras);
     deletingMercadoId = null;
     excluirMercadoDialog.close();
 });
