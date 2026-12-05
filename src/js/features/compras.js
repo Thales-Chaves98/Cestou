@@ -350,6 +350,7 @@ listaMercadosRegistroPreco.addEventListener('click', (e) =>{
     
     mensagemRegistroPrecos.textContent = "";
     mensagemRegistroPrecos.classList.remove("feedback-sucesso");
+    mensagemRegistroPrecos.classList.remove("feedback-error");
 });
 
 listaPrecoProdutos.addEventListener('click', (e) =>{
