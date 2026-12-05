@@ -394,6 +394,7 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
     });
 
     salvarCompras(compras);
+    renderizarProdutosRegistroPrecos();
 });
 
 function adicionarCompra(){
