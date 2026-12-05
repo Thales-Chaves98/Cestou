@@ -699,7 +699,9 @@ function renderizarProdutosRegistroPrecos(){
 
     const percentual = totalProdutos > 0 ? (totalCotacoesMercadoAtual / totalProdutos) * 100 : 0;
 
+    const barraProgresso = document.getElementById("progresso-precos-registro");
 
+    barraProgresso.value = percentual;
 
     produtos.forEach((p) =>{
 
