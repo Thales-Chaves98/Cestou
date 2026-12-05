@@ -367,6 +367,8 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
     if(!compra) return;
     compra.cotacoes ??= [];
 
+    let precoInvalido = false;
+
     precoProdutoInput.forEach((p) =>{
        const precoDigitado = p.value.trim().replace("," , ".");
 
@@ -381,7 +383,10 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
 
         const valorDigitado = Number(precoDigitado);
         
-        if(!Number.isFinite(valorDigitado) || valorDigitado <= 0) return;
+        if(!Number.isFinite(valorDigitado) || valorDigitado <= 0) {
+            precoInvalido = true;
+            return;
+        };
 
         const cotacaoExistente = compra.cotacoes.find((cota) => cota.idProduto === p.dataset.id && cota.idMercado === mercadoAtualId);
 
@@ -401,8 +406,15 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
     salvarCompras(compras);
     renderizarProdutosRegistroPrecos();
 
-    mensagemRegistroPrecos.classList.add("feedback-sucesso");
-    mensagemRegistroPrecos.textContent = "Preços salvos com sucesso!";
+    if (precoInvalido === false) {
+        mensagemRegistroPrecos.classList.remove("feedback-erro");
+        mensagemRegistroPrecos.classList.add("feedback-sucesso");
+        mensagemRegistroPrecos.textContent = "Preços salvos com sucesso!";
+    } else {
+        mensagemRegistroPrecos.classList.remove("feedback-sucesso");
+        mensagemRegistroPrecos.classList.add("feedback-erro");
+        mensagemRegistroPrecos.textContent = "Digite um preço válido!";
+    }
 });
 
 function adicionarCompra(){
