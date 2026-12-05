@@ -407,12 +407,12 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
     renderizarProdutosRegistroPrecos();
 
     if (precoInvalido === false) {
-        mensagemRegistroPrecos.classList.remove("feedback-erro");
+        mensagemRegistroPrecos.classList.remove("feedback-error");
         mensagemRegistroPrecos.classList.add("feedback-sucesso");
         mensagemRegistroPrecos.textContent = "Preços salvos com sucesso!";
     } else {
         mensagemRegistroPrecos.classList.remove("feedback-sucesso");
-        mensagemRegistroPrecos.classList.add("feedback-erro");
+        mensagemRegistroPrecos.classList.add("feedback-error");
         mensagemRegistroPrecos.textContent = "Digite um preço válido!";
     }
 });
