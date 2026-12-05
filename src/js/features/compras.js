@@ -687,6 +687,10 @@ function renderizarProdutosRegistroPrecos(){
     
     compra.cotacoes ??= [];
 
+    const totalProdutos = produtos.length;
+
+    const cotacoesMercadoAtual = compra.cotacoes.filter((cota) => cota.idMercado === mercadoAtualId);
+
     produtos.forEach((p) =>{
 
         const cotacao = compra.cotacoes?.find((cota) => cota.idProduto === p.idProduto && cota.idMercado === mercadoAtualId);
