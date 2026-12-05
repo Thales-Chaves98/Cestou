@@ -419,6 +419,15 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
     }
 });
 
+window.addEventListener('hashchange', () => {
+    if(window.location.hash === "#compras"){
+        carregarCompras();
+        renderizarCompras();
+        atualizarContadoresCompras();
+    }
+
+});
+
 function adicionarCompra(){
 
     const nome = nomeCompraInput.value.trim().toUpperCase();
