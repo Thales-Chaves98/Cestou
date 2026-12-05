@@ -421,7 +421,7 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
 
 window.addEventListener('hashchange', () => {
     if(window.location.hash === "#compras"){
-        carregarCompras();
+        compras = carregarCompras();
         renderizarCompras();
         atualizarContadoresCompras();
     }
