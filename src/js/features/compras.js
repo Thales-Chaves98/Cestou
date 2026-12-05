@@ -697,6 +697,10 @@ function renderizarProdutosRegistroPrecos(){
 
     contadorPrecosRegistro.textContent = `${totalCotacoesMercadoAtual} de ${totalProdutos} PREÇO${totalProdutos === 1 ? "" : "S"}`;
 
+    const percentual = totalProdutos > 0 ? (totalCotacoesMercadoAtual / totalProdutos) * 100 : 0;
+
+
+
     produtos.forEach((p) =>{
 
         const cotacao = compra.cotacoes?.find((cota) => cota.idProduto === p.idProduto && cota.idMercado === mercadoAtualId);
