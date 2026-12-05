@@ -108,6 +108,9 @@ confirmarExclusaoMercado.addEventListener('click', (e) => {
     compras.forEach((compra) => {
         compra.mercadosIds ??= [];
         compra.mercadosIds = compra.mercadosIds.filter((c) => c !== deletingMercadoId);
+
+        compra.cotacoes ??= [];
+        compra.cotacoes = compra.cotacoes.filter((cota) => cota.idMercado !== deletingMercadoId);
     });
 
     deletingMercadoId = null;
