@@ -103,10 +103,14 @@ confirmarExclusaoMercado.addEventListener('click', (e) => {
     renderizarMercados();
     atualizarContador();
 
+    let compras = carregarCompras();
+
+    compras.forEach((compra) => {
+        compra.mercadosIds = compra.mercadosIds.filter((c) => c !== deletingMercadoId);
+    });
+
     deletingMercadoId = null;
     excluirMercadoDialog.close();
-
-    let compras = carregarCompras();
 });
 
 function adicionarMercado() {
