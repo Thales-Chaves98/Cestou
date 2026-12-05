@@ -329,20 +329,16 @@
         <progress id="progresso-precos-registro" class="price-progress"
           value="0" max="100" aria-label="Progresso de preços cadastrados"></progress>
 
-        <div class="price-tools price-register-tools">
-          <label class="compact-check">
-            <input id="filtrar-precos-pendentes" type="checkbox" />
-            Somente pendentes
-          </label>
-        </div>
-
         <form id="form-registro-precos">
           <div id="lista-precos-produtos" class="price-list"
             role="list" aria-label="Preços dos produtos neste mercado"></div>
 
-          <p id="precos-produtos-vazio" class="price-setup-note">
-            Os produtos da compra aparecerão aqui para informar seus preços.
-          </p>
+          <div id="precos-produtos-vazio" class="price-register-empty" role="status">
+            <span class="empty-icon" aria-hidden="true">▤</span>
+            <strong>Nenhum produto para mostrar</strong>
+            <p>Escolha um mercado acima para ver os produtos. Se a compra ainda está vazia, adicione itens na montagem.</p>
+            <a class="button button-subtle button-sm" href="#montagem-compra">Ir para a montagem</a>
+          </div>
 
           <template id="modelo-preco-produto">
             <div class="price-line" role="listitem">
