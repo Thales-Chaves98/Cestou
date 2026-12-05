@@ -46,16 +46,30 @@
 .price-progress::-webkit-progress-bar { background: #e5ece5; }
 .price-progress::-webkit-progress-value { background: var(--primary); border-radius: 100px; }
 .price-progress::-moz-progress-bar { background: var(--primary); border-radius: 100px; }
-.price-register-tools { margin-top: 0; margin-bottom: 15px; align-items: flex-end; }
-.price-register-tools .compact-check { min-height: 42px; }
 #lista-precos-produtos:empty { display: none; }
+.price-register-empty {
+  display: none; justify-items: center; gap: 9px;
+  text-align: center; margin: 0 0 15px; padding: 28px 18px;
+  border: 1px dashed var(--line); border-radius: var(--radius-md);
+  background: var(--soft);
+}
+#lista-precos-produtos:empty + .price-register-empty { display: grid; }
+.price-register-empty .empty-icon { margin-bottom: 2px; }
+.price-register-empty strong { font-size: .88rem; }
+.price-register-empty p { max-width: 380px; margin: 0 0 5px; color: var(--muted); font-size: .76rem; line-height: 1.6; }
 .price-register-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
 .price-register-help { margin-top: 13px; }
 #mensagem-registro-precos:not(:empty) { margin-top: 13px; }
 #mensagem-registro-precos.feedback-sucesso {
+  display: flex; align-items: center; gap: 10px;
   padding: 12px 14px; border-radius: var(--radius-sm);
   border: 1px solid #b2d8be; background: var(--mint);
   color: var(--primary); font-size: .76rem; font-weight: 800;
+}
+#mensagem-registro-precos.feedback-sucesso::before {
+  content: "✓"; display: grid; place-items: center; flex-shrink: 0;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--primary); color: white; font-size: .87rem;
 }
 #mensagem-registro-precos.feedback-error {
   padding: 12px 14px; border-radius: var(--radius-sm);
@@ -65,7 +79,6 @@
 @media (max-width: 700px) {
   .prices-context { padding: 17px; }
   .assembly-price-next .button, .price-register-actions .button { width: 100%; }
-  .price-register-tools { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 370px) {
   .price-line { flex-wrap: wrap; }
