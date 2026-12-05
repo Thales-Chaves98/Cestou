@@ -53,6 +53,7 @@ const registrarPrecosBtn = document.getElementById("abrir-registro-precos");
 const nomeCompraRegistroPrecos = document.getElementById("nome-compra-registro-precos");
 
 const listaMercadosRegistroPreco = document.getElementById("mercados-registro-precos");
+const nomeMercadoRegistroPrecos = document.getElementById("nome-mercado-registro-precos");
 
 const listaPrecoProdutos = document.getElementById("lista-precos-produtos");
 
@@ -310,7 +311,8 @@ confirmarExclusaoProduto.addEventListener('click', (e) =>{
 registrarPrecosBtn.addEventListener('click', () =>{
     const compra = compras.find((c) => c.id === compraAtualId);
     if(!compra) return;
-
+    
+    nomeMercadoRegistroPrecos.textContent = "Nenhum mercado selecionado";
     nomeCompraRegistroPrecos.textContent = compra.nome;
     listaPrecoProdutos.textContent = "";
     mercadoAtualId = null;
@@ -339,8 +341,6 @@ listaMercadosRegistroPreco.addEventListener('click', (e) =>{
             b.classList.toggle("market-switch-active", selecionado);
         })
     }
-
-    const nomeMercadoRegistroPrecos = document.getElementById("nome-mercado-registro-precos");
 
     const mercados = carregarMercados();
 
