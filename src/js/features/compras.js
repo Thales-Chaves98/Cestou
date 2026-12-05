@@ -393,8 +393,12 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
         }
     });
 
+    const mensagemRegistroPrecos = document.getElementById("mensagem-registro-precos");
+    mensagemRegistroPrecos.classList.add("feedback-sucesso");
+    mensagemRegistroPrecos.textContent = "Preços salvos com sucesso!";
+
     salvarCompras(compras);
-    renderizarProdutosRegistroPrecos();
+    renderizarProdutosRegistroPrecos();    
 });
 
 function adicionarCompra(){
