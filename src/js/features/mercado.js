@@ -106,6 +106,7 @@ confirmarExclusaoMercado.addEventListener('click', (e) => {
     let compras = carregarCompras();
 
     compras.forEach((compra) => {
+        compra.mercadosIds ??= [];
         compra.mercadosIds = compra.mercadosIds.filter((c) => c !== deletingMercadoId);
     });
 
