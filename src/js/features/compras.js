@@ -59,6 +59,8 @@ const listaPrecoProdutos = document.getElementById("lista-precos-produtos");
 const modeloPrecoProduto = document.getElementById("modelo-preco-produto");
 
 const formRegistroPrecos = document.getElementById("form-registro-precos");
+const mensagemRegistroPrecos = document.getElementById("mensagem-registro-precos");
+
 
 let compras = carregarCompras();
 
@@ -345,6 +347,9 @@ listaMercadosRegistroPreco.addEventListener('click', (e) =>{
     nomeMercadoRegistroPrecos.textContent = mercado.nome;
 
     renderizarProdutosRegistroPrecos();
+    
+    mensagemRegistroPrecos.textContent = "";
+    mensagemRegistroPrecos.classList.remove("feedback-sucesso");
 });
 
 listaPrecoProdutos.addEventListener('click', (e) =>{
@@ -396,7 +401,6 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
     salvarCompras(compras);
     renderizarProdutosRegistroPrecos();
 
-    const mensagemRegistroPrecos = document.getElementById("mensagem-registro-precos");
     mensagemRegistroPrecos.classList.add("feedback-sucesso");
     mensagemRegistroPrecos.textContent = "Preços salvos com sucesso!";
 });
