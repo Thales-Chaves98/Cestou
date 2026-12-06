@@ -953,6 +953,9 @@ function gerarResultadoCompra(compra){
             return;
         }
 
+        console.log("Produto:", p.nomeProduto);
+        console.log("Mercado vencedor:", cotacaoVencedora.idMercado);
+        console.log("Menor preço:", cotacaoVencedora.valor);
 
     });
 }
