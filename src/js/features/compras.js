@@ -938,10 +938,19 @@ function gerarResultadoCompra(compra){
 
         let cotacaoVencedora = null;
 
+        if(mercadosMaisBarato.length === 1){
+            cotacaoVencedora = mercadosMaisBarato[0];           
+        }
+
         if(mercadosMaisBarato.length > 1){
             const desempateEscolhido = compra.desempates?.[p.idProduto];
 
-            
+            cotacaoVencedora = mercadosMaisBarato.find((cota) => cota.idMercado === desempateEscolhido);
+        }
+
+        if(!cotacaoVencedora){
+            console.log("Empate pendente:", p.nomeProduto);
+            return;
         }
 
 
