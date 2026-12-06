@@ -419,6 +419,7 @@ formRegistroPrecos.addEventListener('submit', (e) =>{
 
     salvarCompras(compras);
     renderizarProdutosRegistroPrecos();
+    precosNaoSalvos = false;
 
     if (precoInvalido === false) {
         mensagemRegistroPrecos.classList.remove("feedback-error");
