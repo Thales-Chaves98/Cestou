@@ -43,7 +43,7 @@
         <a href="#compras">Compras</a>
         <a href="#mercados">Mercados</a>
       </nav>
-      <span class="header-label">Projeto educacional · Etapa 06</span>
+      <span class="header-label">Projeto educacional · Etapa 07</span>
     </div>
   </header>
 
@@ -368,6 +368,92 @@
           Deixe em branco os valores ainda não pesquisados. Preço não informado não é R$ 0,00.
         </p>
       </section>
+
+      <div class="assembly-price-next panel">
+        <div>
+          <strong>Já registrou os preços?</strong>
+          <p id="ajuda-comparacao">Compare os valores dos mercados participantes, mesmo que alguns produtos ainda estejam sem cotação.</p>
+        </div>
+        <button id="abrir-comparacao" class="button button-primary" type="button"
+          aria-describedby="ajuda-comparacao">Comparar preços</button>
+      </div>
+    </section>
+
+
+    <!-- Etapa 7: interface de comparação pronta para a lógica JavaScript do aluno. -->
+    <section id="comparar-precos" class="app-view comparison-page" aria-labelledby="comparacao-title">
+      <a class="back-link" href="#registrar-precos">← Voltar aos preços</a>
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Melhores ofertas</p>
+          <h1 id="comparacao-title">Comparar preços</h1>
+          <p>Veja os valores de cada produto e identifique os menores preços entre os mercados selecionados.</p>
+        </div>
+      </div>
+
+      <nav class="workflow-tabs" aria-label="Etapas da compra">
+        <a class="workflow-tab" href="#montagem-compra">1. Montagem</a>
+        <a class="workflow-tab" href="#registrar-precos">2. Preços</a>
+        <span class="workflow-tab tab-active" aria-current="step">3. Comparar</span>
+        <span class="workflow-tab tab-disabled">4. Listas</span>
+      </nav>
+
+      <section class="panel prices-context compare-intro" aria-label="Compra em comparação">
+        <div>
+          <span class="eyebrow">Compra selecionada</span>
+          <h2 id="nome-compra-comparacao">Selecione uma compra</h2>
+          <p id="resumo-mercados-comparacao">Escolha pelo menos dois mercados na montagem para comparar os preços.</p>
+        </div>
+        <span class="status-badge status-draft">Rascunho</span>
+      </section>
+
+      <p id="mensagem-comparacao" class="form-feedback" role="status" aria-live="polite"></p>
+
+      <div id="comparacao-vazio" class="empty-state panel">
+        <span class="empty-icon" aria-hidden="true">▤</span>
+        <strong>Nenhuma comparação para mostrar</strong>
+        <p>Abra uma compra com produtos e pelo menos dois mercados selecionados.</p>
+      </div>
+
+      <div id="lista-comparacao" class="compare-list" role="list"
+        aria-label="Comparação de preços por produto"></div>
+
+      <template id="modelo-produto-comparacao">
+        <article class="compare-card panel" role="listitem">
+          <div class="compare-card-header">
+            <strong class="comparacao-produto-nome"></strong>
+            <span class="comparacao-produto-quantidade"></span>
+          </div>
+          <div class="offer-grid comparacao-ofertas"></div>
+          <p class="compare-footnote comparacao-produto-aviso" hidden></p>
+          <div class="tie-choice comparacao-empate" hidden>
+            <p>Há empate no menor preço. Escolha um único mercado para este produto:</p>
+            <div class="tie-options comparacao-opcoes-empate" role="group" aria-label="Desempate de preço"></div>
+          </div>
+        </article>
+      </template>
+
+      <template id="modelo-oferta-comparacao">
+        <div class="offer-tile">
+          <span class="offer-market comparacao-mercado-nome"></span>
+          <div class="offer-price">
+            <strong class="comparacao-mercado-preco">—</strong>
+            <span class="offer-check" aria-hidden="true" hidden>✓</span>
+          </div>
+        </div>
+      </template>
+
+      <template id="modelo-opcao-empate">
+        <label>
+          <input type="radio" class="comparacao-empate-radio" />
+          <span class="comparacao-empate-nome"></span>
+        </label>
+      </template>
+
+      <aside class="sample-note" aria-label="Etapa atual do desenvolvimento">
+        <span aria-hidden="true">ⓘ</span>
+        <p>A comparação mostra apenas preços informados. Valor ausente aparece como travessão (—), não como zero.</p>
+      </aside>
     </section>
 
     <section id="mercados" class="app-view" aria-labelledby="markets-title">
