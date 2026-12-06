@@ -72,6 +72,7 @@ let deletingCompraId = null;
 
 let compraAtualId = null;
 let mercadoAtualId = null;
+let precosNaoSalvos = false;
 
 let editingProdutoId = null;
 let deletingProdutoId = null;
@@ -365,8 +366,8 @@ listaMercadosRegistroPreco.addEventListener('click', (e) =>{
     mensagemRegistroPrecos.classList.remove("feedback-error");
 });
 
-listaPrecoProdutos.addEventListener('click', (e) =>{
-
+listaPrecoProdutos.addEventListener('input', () =>{
+    precosNaoSalvos = true;
 });
 
 formRegistroPrecos.addEventListener('submit', (e) =>{
