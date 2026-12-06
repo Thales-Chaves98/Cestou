@@ -929,12 +929,19 @@ function gerarResultadoCompra(compra){
 
         const menorValor = valores.length > 0 ? Math.min(...valores) : null;
 
-        if(menorValor === null) return;
+        if(menorValor === null) {
+            console.log("Produto sem preço:", p.nomeProduto);
+            return;
+        }
 
-        const mercadosManifesto = cotacao.filter((cota) => cota.valor === menorValor);
+        const mercadosMaisBarato = cotacao.filter((cota) => cota.valor === menorValor);
 
-        if(mercadosManifesto.length > 1){
+        let cotacaoVencedora = null;
+
+        if(mercadosMaisBarato.length > 1){
             const desempateEscolhido = compra.desempates?.[p.idProduto];
+
+            
         }
 
 
