@@ -818,30 +818,34 @@ function renderizarComparacao(){
 
     listaComparacao.textContent = "";
 
+    nomeComparacao.textContent = compra.nome;
+
     compra.produtos.forEach((p) =>{
         const copiaTemplateComparacaoProduto = templateComparacaoProduto.content.cloneNode(true);
         const nomeProdutoComparacao = copiaTemplateComparacaoProduto.querySelector(".comparacao-produto-nome");
         const quantidadeProdutoComparacao = copiaTemplateComparacaoProduto.querySelector(".comparacao-produto-quantidade");
-
-        nomeComparacao.textContent = compra.nome;
+        
         nomeProdutoComparacao.textContent = p.nomeProduto;
         quantidadeProdutoComparacao.textContent = p.quantidadeProduto;
 
         listaComparacao.append(copiaTemplateComparacaoProduto);
 
-        mercadosSelecionados.forEach((m) =>{
+        mercadosSelecionados.forEach((m, index) =>{
             const copiaTemplateComparacaoOferta = templateComparacaoOferta.content.cloneNode(true);
             const nomeMercadoComparacao = copiaTemplateComparacaoOferta.querySelector(".comparacao-mercado-nome");
             const precoMercadoComparacao = copiaTemplateComparacaoOferta.querySelector(".comparacao-mercado-preco");
+            const containerComparacao = copiaTemplateComparacaoOfertanao .querySelector(".comparacao-ofertas");
 
             const cotacao = compra.cotacoes?.find((cota) => cota.idProduto === p.idProduto && cota.idMercado === m.id);
 
-            let valorValido = cotacao.valor;
-            valorValido = valorValido.toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
+            let valorValido = cotacao?.valor;
+            valorValido = valorValido?.toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
             
             nomeMercadoComparacao.textContent = m.nome;
-            precoMercadoComparacao.textContent = valorValido;
+            
+            valorValido ? precoMercadoComparacao.textContent = valorValido : precoMercadoComparacao.textContent = "-";
 
+            containerComparacao.append(copiaTemplateComparacaoOferta);
         });
     });
 
