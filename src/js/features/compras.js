@@ -835,20 +835,34 @@ function renderizarComparacao(){
         const menorValor = valores.length > 0 ? Math.min(...valores) : null;
 
         const cotacaoEmpate = cotacao.filter((cota) => cota.valor === menorValor);
+        
+        if (cotacaoEmpate.length > 1) {
 
-        cotacaoEmpate.forEach((cota) => {
+            const comparacaoEmpate = copiaTemplateComparacaoProduto.querySelector(".comparacao-empate");
+            comparacaoEmpate.hidden = false;
+
+            const templateOpcaoEmpate = document.getElementById("modelo-opcao-empate");
+
+            const containerOpcoes = copiaTemplateComparacaoProduto.querySelector(".comparacao-opcoes-empate");
+
+            cotacaoEmpate.forEach((cota) => {
                 const opcaoEmpateCopia = templateOpcaoEmpate.content.cloneNode(true);
+
                 const empateRadio = opcaoEmpateCopia.querySelector(".comparacao-empate-radio");
                 const empateNome = opcaoEmpateCopia.querySelector(".comparacao-empate-nome");
 
                 const mercado = mercadosSelecionados.find((m) => m.id === cota.idMercado);
 
+                if (!mercado) return;
+
                 empateRadio.value = cota.idMercado;
                 empateRadio.name = `empate-${p.idProduto}`;
+
                 empateNome.textContent = mercado.nome;
 
-                containerOpcoes.appendChild(opcaoEmpateCopia);
+                containerOpcoes.append(opcaoEmpateCopia);
             });
+        }
 
         mercadosSelecionados.forEach((m, index) =>{
             const copiaTemplateComparacaoOferta = templateComparacaoOferta.content.cloneNode(true);
