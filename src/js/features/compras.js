@@ -329,6 +329,8 @@ registrarPrecosBtn.addEventListener('click', () =>{
 
     window.location.hash = "registrar-precos";
 
+    precosNaoSalvos = false;
+
     renderizarMercadosRegistroPrecos();
 });
 
@@ -341,6 +343,15 @@ listaMercadosRegistroPreco.addEventListener('click', (e) =>{
     const idBtn = btn.dataset.id;
     
     if(btn.classList.contains("mercado-registro-precos")){
+        if(mercadoAtualId === idBtn) return;
+
+        if(precosNaoSalvos === true){
+            const confirmarDescarte = window.confirm("Exitem preços não salvos. Deseja descartá-los?");
+            if(!confirmarDescarte) return;
+        }
+
+        precosNaoSalvos = false;
+
         mercadoAtualId = idBtn;
 
         const botoesMercados = listaMercadosRegistroPreco.querySelectorAll(".mercado-registro-precos");
