@@ -929,11 +929,15 @@ function gerarResultadoCompra(compra){
 
         const menorValor = valores.length > 0 ? Math.min(...valores) : null;
 
-        const mercadoVencedor = cotacao.find((cota) => cota.valor === menorValor);
+        if(menorValor === null) return;
 
-        console.log("Produto:", p.nomeProduto);
-        console.log("Menor preço:", menorValor);
-        console.log("Mercado vencedor:", mercadoVencedor?.idMercado);
+        const mercadosManifesto = cotacao.filter((cota) => cota.valor === menorValor);
+
+        if(mercadosManifesto.length > 1){
+            const desempateEscolhido = compra.desempates?.[p.idProduto];
+        }
+
+
     });
 }
 
