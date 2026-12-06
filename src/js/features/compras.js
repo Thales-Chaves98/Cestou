@@ -67,7 +67,6 @@ const mensagemRegistroPrecos = document.getElementById("mensagem-registro-precos
 const abrirComparacao = document.getElementById("abrir-comparacao");
 const nomeComparacao = document.getElementById("nome-compra-comparacao");
 const listaComparacao = document.getElementById("lista-comparacao");
-const comparacaoVazio = document.getElementById("comparacao-vazio");
 
 let compras = carregarCompras();
 
@@ -825,7 +824,6 @@ function renderizarComparacao(){
         listaComparacao.append(copiaTemplateComparacaoProduto);
     });
 
-    comparacaoVazio.style.display = "none";
 }
 
 renderizarCompras();
