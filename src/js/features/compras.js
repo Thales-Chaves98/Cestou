@@ -923,7 +923,7 @@ function renderizarComparacao(){
 
 function gerarResultadoCompra(compra){
     compra.produtos.forEach((p) =>{
-        const cotacao = compra.cotacoes?.filter((cota) => cota.idProduto === p.idProduto && cota.idMercado === compra.mercadosIds.includes(cota.idMercado));
+        const cotacao = (compra.cotacoes ?? []).filter((cota) => cota.idProduto === p.idProduto && (compra.mercadosIds ?? []).includes(cota.idMercado) && Number.isFinite(cota.valor) && cota.valor > 0);
 
         const valores = cotacao.map((cota) => cota.valor);
 
@@ -931,7 +931,9 @@ function gerarResultadoCompra(compra){
 
         const mercadoVencedor = cotacao.find((cota) => cota.valor === menorValor);
 
-        console.log(mercadoVencedor);
+        console.log("Produto:", p.nomeProduto);
+        console.log("Menor preço:", menorValor);
+        console.log("Mercado vencedor:", mercadoVencedor?.idMercado);
     });
 }
 
