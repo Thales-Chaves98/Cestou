@@ -922,6 +922,9 @@ function renderizarComparacao(){
 }
 
 function gerarResultadoCompra(compra){
+
+    const produtosPorMercado = {};
+
     compra.produtos.forEach((p) =>{
         const cotacao = (compra.cotacoes ?? []).filter((cota) => cota.idProduto === p.idProduto && (compra.mercadosIds ?? []).includes(cota.idMercado) && Number.isFinite(cota.valor) && cota.valor > 0);
 
@@ -955,12 +958,18 @@ function gerarResultadoCompra(compra){
 
         let subtotalProduto = cotacaoVencedora.valor * p.quantidadeProduto;
 
+        const mercadoVencedor = carregarMercados().find((m) => m.id === cotacaoVencedora.idMercado);
+
+        
+
         console.log("Produto:", p.nomeProduto);
         console.log("Mercado vencedor:", cotacaoVencedora.idMercado);
         console.log("Menor preço:", cotacaoVencedora.valor);
         console.log("Subtotal:", subtotalProduto);
 
     });
+
+    console.log(produtosPorMercado);
 }
 
 renderizarCompras();
