@@ -64,6 +64,9 @@ const modeloPrecoProduto = document.getElementById("modelo-preco-produto");
 const formRegistroPrecos = document.getElementById("form-registro-precos");
 const mensagemRegistroPrecos = document.getElementById("mensagem-registro-precos");
 
+const abrirComparacao = document.getElementById("abrir-comparacao");
+const nomeComparacao = document.getElementById("nome-compra-comparacao");
+const listaComparacao = document.getElementById("lista-comparacao");
 
 let compras = carregarCompras();
 
@@ -346,7 +349,7 @@ listaMercadosRegistroPreco.addEventListener('click', (e) =>{
         if(mercadoAtualId === idBtn) return;
 
         if(precosNaoSalvos === true){
-            const confirmarDescarte = window.confirm("Exitem preços não salvos. Deseja descartá-los?");
+            const confirmarDescarte = window.confirm("Existem preços não salvos. Deseja descartá-los?");
             if(!confirmarDescarte) return;
         }
 
@@ -451,6 +454,32 @@ window.addEventListener('hashchange', () => {
     }
 
 });
+
+abrirComparacao.addEventListener('click', () => {
+    const compra = compras.find((c) => c.id === compraAtualId);
+    if(!compra) return;
+
+    if(precosNaoSalvos === true){
+        const confirmarDescarte = window.confirm("Existem preços não salvos. Deseja descartá-los?");
+        if(!confirmarDescarte) return;
+    }
+
+    const comparacaoValida = false;
+
+    if(compra.mercadosIds?.length < 2 && compra.produtos?.length < 1){
+        comparacaoValida = true;
+    }
+
+    if(comparacaoValida === true){
+        window.location.hash = "#comparar-precos";
+
+        renderizarComparacao();
+    }
+});
+
+
+
+
 
 function adicionarCompra(){
 
@@ -773,6 +802,23 @@ function renderizarProdutosRegistroPrecos(){
         inputPrecoProdutoNome.dataset.id = p.idProduto;
 
         listaPrecoProdutos.append(copiaTemplateModeloPrecoProduto);
+    });
+}
+
+function renderizarComparacao(){
+    const templateComparacaoProduto = document.getElementById("modelo-produto-comparacao");
+
+    const compra = compras.find((c) => c.id === compraAtualId);
+
+    compra.produtos.forEach((p) =>{
+        const copiaTemplateComparacaoProduto = templateComparacaoProduto.content.cloneNode(true);
+        const nomeProdutoComparacao = copiaTemplateComparacaoProduto.querySelector(".comparacao-produto-nome");
+        const quantidadeProdutoComparacao = copiaTemplateComparacaoProduto.querySelector(".comparacao-produto-quantidade");
+
+        nomeProdutoComparacao.textContent = p.nomeProduto;
+        quantidadeProdutoComparacao.textContent = p.quantidadeProduto;
+
+        listaComparacao.append(copiaTemplateComparacaoProduto);
     });
 }
 
