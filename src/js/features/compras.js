@@ -67,6 +67,7 @@ const mensagemRegistroPrecos = document.getElementById("mensagem-registro-precos
 const abrirComparacao = document.getElementById("abrir-comparacao");
 const nomeComparacao = document.getElementById("nome-compra-comparacao");
 const listaComparacao = document.getElementById("lista-comparacao");
+const comparacaoVazio = document.getElementById("comparacao-vazio");
 
 let compras = carregarCompras();
 
@@ -464,9 +465,9 @@ abrirComparacao.addEventListener('click', () => {
         if(!confirmarDescarte) return;
     }
 
-    const comparacaoValida = false;
+    let comparacaoValida = false;
 
-    if(compra.mercadosIds?.length < 2 && compra.produtos?.length < 1){
+    if(compra.mercadosIds?.length > 1 && compra.produtos?.length > 0){
         comparacaoValida = true;
     }
 
@@ -810,16 +811,21 @@ function renderizarComparacao(){
 
     const compra = compras.find((c) => c.id === compraAtualId);
 
+    listaComparacao.textContent = "";
+
     compra.produtos.forEach((p) =>{
         const copiaTemplateComparacaoProduto = templateComparacaoProduto.content.cloneNode(true);
         const nomeProdutoComparacao = copiaTemplateComparacaoProduto.querySelector(".comparacao-produto-nome");
         const quantidadeProdutoComparacao = copiaTemplateComparacaoProduto.querySelector(".comparacao-produto-quantidade");
 
+        nomeComparacao.textContent = compra.nome;
         nomeProdutoComparacao.textContent = p.nomeProduto;
         quantidadeProdutoComparacao.textContent = p.quantidadeProduto;
 
         listaComparacao.append(copiaTemplateComparacaoProduto);
     });
+
+    comparacaoVazio.style.display = "none";
 }
 
 renderizarCompras();
