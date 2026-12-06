@@ -808,7 +808,13 @@ function renderizarProdutosRegistroPrecos(){
 function renderizarComparacao(){
     const templateComparacaoProduto = document.getElementById("modelo-produto-comparacao");
 
+    const templateComparacaoOferta = document.getElementById("modelo-oferta-comparacao");
+
     const compra = compras.find((c) => c.id === compraAtualId);
+
+    const mercados = carregarMercados();
+
+    const mercadosSelecionados = mercados.filter((m)=> (compra.mercadosIds ?? []).includes(m.id));
 
     listaComparacao.textContent = "";
 
@@ -822,6 +828,21 @@ function renderizarComparacao(){
         quantidadeProdutoComparacao.textContent = p.quantidadeProduto;
 
         listaComparacao.append(copiaTemplateComparacaoProduto);
+
+        mercadosSelecionados.forEach((m) =>{
+            const copiaTemplateComparacaoOferta = templateComparacaoOferta.content.cloneNode(true);
+            const nomeMercadoComparacao = copiaTemplateComparacaoOferta.querySelector(".comparacao-mercado-nome");
+            const precoMercadoComparacao = copiaTemplateComparacaoOferta.querySelector(".comparacao-mercado-preco");
+
+            const cotacao = compra.cotacoes?.find((cota) => cota.idProduto === p.idProduto && cota.idMercado === m.id);
+
+            let valorValido = cotacao.valor;
+            valorValido = valorValido.toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
+            
+            nomeMercadoComparacao.textContent = m.nome;
+            precoMercadoComparacao.textContent = valorValido;
+
+        });
     });
 
 }
