@@ -479,13 +479,18 @@ abrirComparacao.addEventListener('click', () => {
 
 
 listaComparacao.addEventListener('change', (e) => {
-    const radio = e.target.contains(".comparacao-empate-radio");
-    if(!radio) return;
+    const radio = e.target
+    if(!radio.matches('.comparacao-empate-radio')) return;
 
     const compra = compras.find((c) => c.id === compraAtualId);
     if(!compra) return;
 
-    
+    if(!compra.desempates || Array.isArray(compra.desempates)) {
+        compra.desempates = {};
+    }
+
+    compra.desempates[radio.dataset.idProduto] = radio.value;
+    salvarCompras(compras);
 });
 
 
@@ -501,7 +506,7 @@ function adicionarCompra(){
         mercadosIds: [],
         produtos: [],
         cotacoes: [],
-        desempates: []
+        desempates: {}
     }
 
     if(nome !== ""){
@@ -866,6 +871,8 @@ function renderizarComparacao(){
 
                 empateRadio.value = cota.idMercado;
                 empateRadio.name = `empate-${p.idProduto}`;
+                empateRadio.dataset.idProduto = p.idProduto;
+                empateRadio.checked = compra.desempates?.[p.idProduto] === cota.idMercado;
 
                 empateNome.textContent = mercado.nome;
 
