@@ -824,6 +824,7 @@ function renderizarComparacao(){
         const copiaTemplateComparacaoProduto = templateComparacaoProduto.content.cloneNode(true);
         const nomeProdutoComparacao = copiaTemplateComparacaoProduto.querySelector(".comparacao-produto-nome");
         const quantidadeProdutoComparacao = copiaTemplateComparacaoProduto.querySelector(".comparacao-produto-quantidade");
+        const containerComparacao = copiaTemplateComparacaoProduto .querySelector(".comparacao-ofertas");
         
         nomeProdutoComparacao.textContent = p.nomeProduto;
         quantidadeProdutoComparacao.textContent = p.quantidadeProduto;
@@ -832,7 +833,7 @@ function renderizarComparacao(){
             const copiaTemplateComparacaoOferta = templateComparacaoOferta.content.cloneNode(true);
             const nomeMercadoComparacao = copiaTemplateComparacaoOferta.querySelector(".comparacao-mercado-nome");
             const precoMercadoComparacao = copiaTemplateComparacaoOferta.querySelector(".comparacao-mercado-preco");
-            const containerComparacao = templateComparacaoOferta .querySelector(".comparacao-ofertas");
+            const blocoOferta = copiaTemplateComparacaoOferta.querySelector(".offer-tile");
 
             const cotacao = compra.cotacoes?.find((cota) => cota.idProduto === p.idProduto && cota.idMercado === m.id);
 
@@ -842,10 +843,10 @@ function renderizarComparacao(){
             
             nomeMercadoComparacao.textContent = m.nome;
             
-            valorValido ? precoMercadoComparacao.textContent = valorValido : precoMercadoComparacao.textContent = "-";
+            valorValido ? precoMercadoComparacao.textContent = valorValido : precoMercadoComparacao.textContent = "—";
 
-            if(index === 2){
-                m[2].classList.add("offer-wide");
+            if(mercadosSelecionados.length === 3 && index === 2){
+                blocoOferta.classList.add("offer-wide");
             }
 
             containerComparacao.append(copiaTemplateComparacaoOferta);
