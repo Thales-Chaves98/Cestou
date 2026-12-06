@@ -829,6 +829,12 @@ function renderizarComparacao(){
         nomeProdutoComparacao.textContent = p.nomeProduto;
         quantidadeProdutoComparacao.textContent = p.quantidadeProduto;
 
+        const cotacao = compra.cotacoes?.filter((cota) => cota.idProduto === p.idProduto && (compra.mercadosIds ?? []).includes(cota.idMercado) && Number.isFinite(cota.valor) && cota.valor > 0);
+
+        const valores = cotacao.map((cota) => cota.valor);
+        const menorValor = Math.min(...valores ?? []);
+
+
         mercadosSelecionados.forEach((m, index) =>{
             const copiaTemplateComparacaoOferta = templateComparacaoOferta.content.cloneNode(true);
             const nomeMercadoComparacao = copiaTemplateComparacaoOferta.querySelector(".comparacao-mercado-nome");
@@ -849,19 +855,14 @@ function renderizarComparacao(){
                 blocoOferta.classList.add("offer-wide");
             }
 
-            if(cotacao.some((cota) => cota.valor === menorValor)){
-            blocoOferta.classList.add("offer-best");
+            if(cotacao.valor === menorValor && cotacao.idMercado === m.id && Number.isFinite(menorValor) && menorValor > 0){
+                blocoOferta.classList.add("offer-best");
+                const offerCheckmark = copiaTemplateComparacaoOferta.querySelector(".offer-best");
+                offerCheckmark.hidden = false;
             }
-            
+
             containerComparacao.append(copiaTemplateComparacaoOferta);
-        });
-
-        const cotacao = compra.cotacoes?.filter((cota) => cota.idProduto === p.idProduto && (compra.mercadosIds ?? []).includes(cota.idMercado));
-
-        const valores = cotacao.map((cota) => cota.valor);
-        const menorValor = Math.min(...valores ?? []);
-
-        
+        });        
 
         listaComparacao.append(copiaTemplateComparacaoProduto);
     });
