@@ -43,7 +43,7 @@
         <a href="#compras">Compras</a>
         <a href="#mercados">Mercados</a>
       </nav>
-      <span class="header-label">Projeto educacional · Etapa 07</span>
+      <span class="header-label">Projeto educacional · Etapa 08</span>
     </div>
   </header>
 
@@ -444,10 +444,107 @@
         </label>
       </template>
 
-      <aside class="sample-note" aria-label="Etapa atual do desenvolvimento">
+      <aside class="sample-note" aria-label="Aviso sobre comparação">
         <span aria-hidden="true">ⓘ</span>
         <p>A comparação mostra apenas preços informados. Valor ausente aparece como travessão (—), não como zero.</p>
       </aside>
+
+      <!-- Etapa 8: o aluno implementará validação de empates, aviso de preços ausentes e finalização em JS. -->
+      <section class="panel finalize-panel" aria-labelledby="finalizar-compra-titulo">
+        <div>
+          <p class="eyebrow">Próximo passo</p>
+          <h2 id="finalizar-compra-titulo">Organizar as listas de compras</h2>
+          <p>Confira os menores preços e resolva os empates antes de finalizar.</p>
+          <p id="aviso-finalizacao" class="warning-text" role="status" aria-live="polite" hidden></p>
+          <p id="mensagem-finalizacao" class="form-feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="finalize-actions">
+          <button id="finalizar-compra" class="button button-primary" type="button">
+            Finalizar e ver listas
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Etapa 8: resultado organizado por mercado; a renderização e os dados são responsabilidade do aluno. -->
+    <section id="listas-finais" class="app-view lists-page" aria-labelledby="listas-title">
+      <a class="back-link" href="#compras">← Voltar às compras</a>
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Tudo organizado</p>
+          <h1 id="listas-title">Minhas listas por mercado</h1>
+          <p>Veja o que comprar em cada mercado, acompanhe os itens e consulte os totais estimados.</p>
+        </div>
+      </div>
+
+      <nav class="workflow-tabs" aria-label="Etapas da compra">
+        <a class="workflow-tab" href="#montagem-compra">1. Montagem</a>
+        <a class="workflow-tab" href="#registrar-precos">2. Preços</a>
+        <a class="workflow-tab" href="#comparar-precos">3. Comparar</a>
+        <span class="workflow-tab tab-active" aria-current="step">4. Listas</span>
+      </nav>
+
+      <section class="panel lists-summary" aria-label="Resumo da compra finalizada">
+        <div>
+          <span class="eyebrow">Compra finalizada</span>
+          <h2 id="nome-compra-listas">Selecione uma compra</h2>
+          <p id="resumo-listas">Os produtos serão organizados pelos mercados vencedores.</p>
+        </div>
+        <div class="total-summary">
+          <span>Total estimado</span>
+          <strong id="total-listas">R$ 0,00</strong>
+        </div>
+      </section>
+
+      <p id="mensagem-listas" class="form-feedback" role="status" aria-live="polite"></p>
+
+      <div id="lista-mercados-finais" class="result-groups" role="list"
+        aria-label="Listas de produtos por mercado"></div>
+
+      <template id="modelo-mercado-final">
+        <section class="result-group panel" role="listitem">
+          <header class="result-group-head">
+            <div>
+              <div>
+                <h3 class="mercado-final-nome"></h3>
+                <small class="mercado-final-contagem"></small>
+              </div>
+            </div>
+            <strong class="group-subtotal mercado-final-subtotal">R$ 0,00</strong>
+          </header>
+          <div class="result-items mercado-final-produtos" role="list"></div>
+        </section>
+      </template>
+
+      <template id="modelo-item-final">
+        <label class="result-item" role="listitem">
+          <input class="item-final-comprado" type="checkbox" />
+          <span class="result-item-info">
+            <strong class="item-final-nome"></strong>
+            <small class="item-final-detalhes"></small>
+          </span>
+          <strong class="result-item-price item-final-subtotal">R$ 0,00</strong>
+        </label>
+      </template>
+
+      <!-- Produtos sem nenhuma cotação permanecem identificados, mas fora dos subtotais. -->
+      <section id="aviso-produtos-sem-preco" class="panel final-missing" aria-labelledby="sem-preco-titulo" hidden>
+        <h2 id="sem-preco-titulo">Produtos sem cotação</h2>
+        <p>Estes produtos ainda não têm preço válido em nenhum mercado participante e não entram nos totais:</p>
+        <ul id="lista-produtos-sem-preco"></ul>
+      </section>
+
+      <div id="listas-finais-vazio" class="empty-state panel final-empty" role="status" hidden>
+        <strong>Nenhuma oferta válida para distribuir</strong>
+        <p>Esta compra foi finalizada sem produtos com preço informado. Os itens sem cotação aparecem no aviso acima.</p>
+      </div>
+
+      <div class="result-actions">
+        <button id="voltar-rascunho" class="button button-subtle" type="button">
+          Voltar a rascunho
+        </button>
+      </div>
+      <p class="help-text final-lists-help">Voltar a rascunho permite editar mercados, produtos e preços. As listas serão recalculadas na próxima finalização.</p>
     </section>
 
     <section id="mercados" class="app-view" aria-labelledby="markets-title">
