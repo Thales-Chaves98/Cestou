@@ -72,3 +72,23 @@
   .total-summary { text-align: left; }
   .offer-price strong { font-size: .77rem; }
 }
+
+/* Etapa 8 — finalização e listas por mercado. */
+.finalize-panel .form-feedback:empty { display: none; }
+.finalize-panel .warning-text[hidden],
+.final-missing[hidden],
+.final-empty[hidden] { display: none !important; }
+.final-missing { margin-top: 15px; padding: 17px 20px; border-color: #ead6a7; background: #fffaf0; }
+.final-missing h2 { margin: 0 0 7px; color: #765815; font-size: .94rem; }
+.final-missing p { margin: 0; font-size: .75rem; color: #765815; }
+.final-missing ul { margin: 10px 0 0; padding-left: 21px; display: grid; gap: 5px; }
+.final-missing li { font-size: .76rem; overflow-wrap: anywhere; }
+.final-empty { margin-top: 15px; text-align: center; }
+.final-empty p { color: var(--muted); }
+.final-lists-help { margin: 9px 0 0; text-align: right; font-size: .72rem; color: var(--muted); }
+.result-item.item-done .result-item-info strong { text-decoration: line-through; color: var(--muted); }
+@media (max-width: 700px) {
+  .lists-summary { flex-wrap: wrap; align-items: flex-start; }
+  .total-summary { margin-left: auto; }
+  .final-missing { padding: 15px; }
+}
