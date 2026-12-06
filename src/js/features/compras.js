@@ -829,7 +829,7 @@ function renderizarComparacao(){
         nomeProdutoComparacao.textContent = p.nomeProduto;
         quantidadeProdutoComparacao.textContent = p.quantidadeProduto;
 
-        const cotacao = compra.cotacoes?.filter((cota) => cota.idProduto === p.idProduto && (compra.mercadosIds ?? []).includes(cota.idMercado) && Number.isFinite(cota.valor) && cota.valor > 0);
+        const cotacao = (compra.cotacoes ?? []).filter((cota) => cota.idProduto === p.idProduto && (compra.mercadosIds ?? []).includes(cota.idMercado) && Number.isFinite(cota.valor) && cota.valor > 0);
 
         const valores = cotacao.map((cota) => cota.valor);
         const menorValor = Math.min(...valores ?? []);
@@ -855,9 +855,9 @@ function renderizarComparacao(){
                 blocoOferta.classList.add("offer-wide");
             }
 
-            if(cotacao.valor === menorValor && cotacao.idMercado === m.id && Number.isFinite(menorValor) && menorValor > 0){
+            if(cotacao?.valor === menorValor && cotacao.idMercado === m.id && Number.isFinite(menorValor) && menorValor > 0){
                 blocoOferta.classList.add("offer-best");
-                const offerCheckmark = copiaTemplateComparacaoOferta.querySelector(".offer-best");
+                const offerCheckmark = copiaTemplateComparacaoOferta.querySelector(".offer-check");
                 offerCheckmark.hidden = false;
             }
 
