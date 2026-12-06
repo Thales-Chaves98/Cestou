@@ -478,7 +478,15 @@ abrirComparacao.addEventListener('click', () => {
 });
 
 
+listaComparacao.addEventListener('change', (e) => {
+    const radio = e.target.contains(".comparacao-empate-radio");
+    if(!radio) return;
 
+    const compra = compras.find((c) => c.id === compraAtualId);
+    if(!compra) return;
+
+    
+});
 
 
 function adicionarCompra(){
@@ -492,7 +500,8 @@ function adicionarCompra(){
         criadaEm: new Date().toISOString(),
         mercadosIds: [],
         produtos: [],
-        cotacoes: []
+        cotacoes: [],
+        desempates: []
     }
 
     if(nome !== ""){
