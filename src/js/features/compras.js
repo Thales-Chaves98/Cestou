@@ -953,9 +953,12 @@ function gerarResultadoCompra(compra){
             return;
         }
 
+        let subtotalProduto = cotacaoVencedora.valor * p.quantidadeProduto;
+
         console.log("Produto:", p.nomeProduto);
         console.log("Mercado vencedor:", cotacaoVencedora.idMercado);
         console.log("Menor preço:", cotacaoVencedora.valor);
+        console.log("Subtotal:", subtotalProduto);
 
     });
 }
