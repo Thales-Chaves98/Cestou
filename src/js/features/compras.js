@@ -923,7 +923,7 @@ function renderizarComparacao(){
 
 function gerarResultadoCompra(compra){
     compra.produtos.forEach((p) =>{
-        const cotacao = compra.cotacoes?.filter((cota) => cota.idProduto === p.idProduto && cota.idMercado === compra.mercadosIds);
+        const cotacao = compra.cotacoes?.filter((cota) => cota.idProduto === p.idProduto && cota.idMercado === compra.mercadosIds.includes(cota.idMercado));
 
         const valores = cotacao.map((cota) => cota.valor);
 
