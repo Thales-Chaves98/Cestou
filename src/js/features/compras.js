@@ -911,7 +911,18 @@ function renderizarComparacao(){
 
         listaComparacao.append(copiaTemplateComparacaoProduto);
     });
+}
 
+function gerarResultadoCompra(compra){
+    compra.produtos.forEach((p) =>{
+        const cotacao = compra.cotacoes?.find((cota) => cota.idProduto === p.idProduto && cota.idMercado === p.idMercado);
+
+        let valorValido = cotacao?.valor;
+        valorValido = Number.isFinite(valorValido) && valorValido > 0 ? valorValido : null;
+        const menorValor = valorValido ? Math.min(...valorValido) : null;
+
+        const mercadoVencedor = cotacao.find((cota) => cota.valor === menorValor);
+    });
 }
 
 renderizarCompras();
