@@ -849,16 +849,19 @@ function renderizarComparacao(){
                 blocoOferta.classList.add("offer-wide");
             }
 
+            if(cotacao.some((cota) => cota.valor === menorValor)){
+            blocoOferta.classList.add("offer-best");
+            }
+            
             containerComparacao.append(copiaTemplateComparacaoOferta);
         });
 
         const cotacao = compra.cotacoes?.filter((cota) => cota.idProduto === p.idProduto && (compra.mercadosIds ?? []).includes(cota.idMercado));
 
-        const menorValor = Math.min(...cotacao);
+        const valores = cotacao.map((cota) => cota.valor);
+        const menorValor = Math.min(...valores ?? []);
 
-        if(cotacao.some((cota) => cota.valor === menorValor)){
-            blocoOferta.classList.add("offer-best");
-        }
+        
 
         listaComparacao.append(copiaTemplateComparacaoProduto);
     });
