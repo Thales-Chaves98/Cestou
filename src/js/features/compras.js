@@ -68,6 +68,8 @@ const abrirComparacao = document.getElementById("abrir-comparacao");
 const nomeComparacao = document.getElementById("nome-compra-comparacao");
 const listaComparacao = document.getElementById("lista-comparacao");
 
+const finalizarCompraBtn = document.getElementById("finalizar-compra");
+
 let compras = carregarCompras();
 
 let editingCompraId = null;
@@ -493,6 +495,12 @@ listaComparacao.addEventListener('change', (e) => {
     salvarCompras(compras);
 });
 
+finalizarCompraBtn.addEventListener('click', () => {
+    const compra = compras.find((c) => c.id === compraAtualId);
+    if(!compra) return;
+
+    gerarResultadoCompra(compra);
+});
 
 function adicionarCompra(){
 
@@ -915,13 +923,15 @@ function renderizarComparacao(){
 
 function gerarResultadoCompra(compra){
     compra.produtos.forEach((p) =>{
-        const cotacao = compra.cotacoes?.find((cota) => cota.idProduto === p.idProduto && cota.idMercado === p.idMercado);
+        const cotacao = compra.cotacoes?.filter((cota) => cota.idProduto === p.idProduto && cota.idMercado === compra.mercadosIds);
 
-        let valorValido = cotacao?.valor;
-        valorValido = Number.isFinite(valorValido) && valorValido > 0 ? valorValido : null;
-        const menorValor = valorValido ? Math.min(...valorValido) : null;
+        const valores = cotacao.map((cota) => cota.valor);
+
+        const menorValor = valores.length > 0 ? Math.min(...valores) : null;
 
         const mercadoVencedor = cotacao.find((cota) => cota.valor === menorValor);
+
+        console.log(mercadoVencedor);
     });
 }
 
