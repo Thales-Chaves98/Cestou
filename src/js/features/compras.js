@@ -974,6 +974,12 @@ function gerarResultadoCompra(compra){
 
     });
 
+    const totaisPorMercado = {};
+
+    Object.entries(produtosPorMercado).forEach(([idMercado, produtos]) => {
+        
+    });
+
     console.log(produtosPorMercado);
 }
 
